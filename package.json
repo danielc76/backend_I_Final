@@ -1,0 +1,21 @@
+{
+  "name": "backend_i_tp2",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "TP2 Backend I - Express, Handlebars y Socket.io",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.2",
+    "mongoose": "^9.1.4",
+    "mongoose-paginate-v2": "^1.9.1",
+    "socket.io": "^4.8.3"
+  }
+}
