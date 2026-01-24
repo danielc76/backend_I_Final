@@ -1,0 +1,66 @@
+<h2>{{titulo}}</h2>
+
+<form method="GET" action="/">
+    <label for="query">Categoría:</label>
+    <select name="query" id="query" onchange="this.form.submit()">
+        <option value="">Todas</option>
+        {{#each categorias}}
+            <option value="{{this}}" {{#ifEquals ../query this}}selected{{/ifEquals}}>
+                {{this}}
+            </option>
+        {{/each}}
+    </select>
+
+    <label for="sort">Orden:</label>
+    <select name="sort" id="sort" onchange="this.form.submit()">
+        <option value="">Sin orden</option>
+        <option value="asc" {{#ifEquals sort "asc"}}selected{{/ifEquals}}>Precio ↑</option>
+        <option value="desc" {{#ifEquals sort "desc"}}selected{{/ifEquals}}>Precio ↓</option>
+    </select>
+</form>
+
+<hr>
+
+{{#if hayProductos}}
+<ul>
+    {{#each productos}}
+        <li class="product-card" data-category="{{this.category}}">
+            <strong>{{this.title}}</strong><br>
+            Precio: ${{this.price}}<br>
+            Categoría: {{this.category}}<br>
+
+            <!--
+              Botón simple.
+              El alta al carrito la manejo desde JS con fetch,
+              así controlo el cartId y evito recargar la página.
+            -->
+            <button
+              class="add-to-cart"
+              data-id="{{this._id}}">
+              Agregar al carrito
+            </button>
+        </li>
+    {{/each}}
+</ul>
+{{else}}
+<p>No hay productos disponibles</p>
+{{/if}}
+
+<div>
+    {{#if hasPrevPage}}
+        <a href="/?page={{prevPage}}&query={{query}}&sort={{sort}}">⬅ Anterior</a>
+    {{/if}}
+
+    Página {{page}} de {{totalPages}}
+
+    {{#if hasNextPage}}
+        <a href="/?page={{nextPage}}&query={{query}}&sort={{sort}}">Siguiente ➡</a>
+    {{/if}}
+</div>
+
+<!--
+  JS de la vista Home.
+  Desde acá manejo filtros del lado del cliente y
+  el agregado de productos al carrito usando fetch.
+-->
+<script src="/js/home.js"></script>

@@ -1,0 +1,76 @@
+<!--
+===========================================================
+Vista de catálogo de productos (USUARIO / COMPRADOR)
+
+Esta vista:
+- NO usa WebSockets
+- Consume productos vía HTTP (fetch)
+- Permite:
+  - Filtrar por categoría o disponibilidad
+  - Ordenar por precio
+  - Navegar con paginación
+- Reutiliza el endpoint:
+  GET /api/products
+===========================================================
+-->
+
+<h2>Catálogo de productos</h2>
+
+<!-- ========================================================= -->
+<!-- Barra de filtros -->
+<!-- ========================================================= -->
+<section class="filters">
+
+  <!-- Filtro por categoría o estado -->
+  <div class="filter-group">
+    <label for="query">Filtrar por categoría o estado</label>
+    <input
+      type="text"
+      id="query"
+      placeholder="Ej: tecnología, libros, true"
+    >
+  </div>
+
+  <!-- Ordenamiento por precio -->
+  <div class="filter-group">
+    <label for="sort">Ordenar por precio</label>
+    <select id="sort">
+      <option value="">Sin ordenar</option>
+      <option value="asc">Precio menor a mayor</option>
+      <option value="desc">Precio mayor a menor</option>
+    </select>
+  </div>
+
+  <!-- Botón aplicar filtros -->
+  <div class="filter-group">
+    <button id="btnFilter">Aplicar filtros</button>
+  </div>
+
+</section>
+
+<hr>
+
+<!-- ========================================================= -->
+<!-- Contenedor de productos -->
+<!-- ========================================================= -->
+<!--
+Los productos se renderizan dinámicamente desde products.js.
+Cada producto se muestra como una "card".
+-->
+<section id="productsContainer" class="products-grid">
+  <!-- Cards generadas por JS -->
+</section>
+
+<!-- ========================================================= -->
+<!-- Paginación -->
+<!-- ========================================================= -->
+<section class="pagination">
+  <button id="btnPrev">Anterior</button>
+  <button id="btnNext">Siguiente</button>
+</section>
+
+<!-- ========================================================= -->
+<!-- Scripts -->
+<!-- ========================================================= -->
+
+<script src="/js/products.js"></script>

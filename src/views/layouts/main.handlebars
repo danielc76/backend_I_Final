@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi E-commerce</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: black;
+            color: antiquewhite;
+            padding: 10px;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        footer {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    {{> header}}
+
+    <!-- 
+    En este bloque se renderiza el contenido específico de cada vista.
+    -->
+    <main>
+        {{{body}}}
+    </main>
+
+    <footer>
+        <p>Clase backend 2025</p>
+    </footer>
+
+    <!-- =============================== -->
+    <!-- JS para agregar productos al carrito -->
+    <!-- =============================== -->
+    <script>
+        // Hacemos que el cartId de app.js sea accesible en el navegador
+        window.cartId = '{{cartId}}';
+    </script>
+    <script src="/js/cart.js"></script>
+
+</body>
+</html>
