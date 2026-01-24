@@ -37,7 +37,7 @@
     {{> header}}
 
     <!-- 
-    En este bloque se renderiza el contenido específico de cada vista.
+    En este bloque hago que se renderice el contenido específico de cada vista
     -->
     <main>
         {{{body}}}
@@ -48,10 +48,10 @@
     </footer>
 
     <!-- =============================== -->
-    <!-- JS para agregar productos al carrito -->
+    <!-- JS para manejar el carrito -->
     <!-- =============================== -->
     <script>
-        // Hacemos que el cartId de app.js sea accesible en el navegador
+        // Hago que el cartId de app.js sea accesible en el navegador
         window.cartId = '{{cartId}}';
     </script>
     <script src="/js/cart.js"></script>

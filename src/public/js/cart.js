@@ -1,10 +1,10 @@
-// ===========================================================
-// Carrito - Lógica del lado del cliente
-// ===========================================================
-// Manejo del carrito desde el navegador.
-// Guardo solo el id del carrito en localStorage.
-// Los productos y cantidades se persisten en MongoDB.
-// ===========================================================
+/* ===========================================================
+   Carrito - Lógica del lado del cliente
+   ===========================================================
+   Manejo del carrito desde el navegador.
+   Guardo solo el id del carrito en localStorage.
+   Los productos y cantidades se persisten en MongoDB.
+   =========================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   console.log('DOMContentLoaded – cart.js cargado');
@@ -30,10 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('No hay cartId, creando carrito en backend...');
 
     try {
-      const response = await fetch('/api/carts', {
-        method: 'POST'
-      });
-
+      const response = await fetch('/api/carts', { method: 'POST' });
       console.log('Response status POST /api/carts:', response.status);
 
       const cart = await response.json();
@@ -81,8 +78,20 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const res = await fetch(url, { method: 'POST' });
         console.log('Response status agregar producto:', res.status);
+
+        if (!res.ok) {
+          throw new Error('Error al agregar producto');
+        }
+
+        const data = await res.json();
+        console.log('Producto agregado, backend respondió:', data);
+
+        // ✅ Mensaje de éxito
+        alert('Producto agregado al carrito');
+
       } catch (error) {
         console.error('Error al agregar producto:', error);
+        alert('No se pudo agregar el producto');
       }
     });
   });

@@ -83,6 +83,16 @@ router.get('/productos', (req, res) => {
 });
 
 /* ===========================================================
+   Ruta CART (sin ID) - redirige al carrito por defecto
+   =========================================================== */
+
+router.get('/cart', (req, res) => {
+  // Redirige automáticamente al carrito que inicializamos en app.js
+  const cid = res.locals.cartId; 
+  res.redirect(`/cart/${cid}`);
+});
+
+/* ===========================================================
    Vista del CARRITO
    =========================================================== */
 

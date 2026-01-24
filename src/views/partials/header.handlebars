@@ -6,8 +6,6 @@ Me sirve para tener un header único, no repetís HTML en cada vista y
 Cualquier cambio se hace en un solo archivo
 -->
 
-<!-- NOTA: En esta entrega no implenté lo del carrito aún porque no lo pedían, pero en la próxima mejora lo agrego -->
-
 <header>
     <h1>Emprenred - Mi tienda favorita</h1>
 
@@ -17,8 +15,11 @@ Cualquier cambio se hace en un solo archivo
     -->
     <nav>
         <a href="/productos">Productos</a>
-        <a href="/cart/1">🛒 Ver carrito</a>
+        <!-- 
+        Uso cartId dinámico pasado desde app.js a res.locals
+        para que siempre abra el carrito correcto
+        -->
+        <a href="/cart/{{cartId}}">🛒 Ver carrito</a>
         <a href="/realtimeproducts">Admin </a>        
-
     </nav>
 </header>
