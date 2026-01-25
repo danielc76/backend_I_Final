@@ -1,56 +1,44 @@
 /* ===========================================================
-   Carrito - Lógica del lado del cliente
-   ===========================================================
-   Manejo del carrito desde el navegador.
-   Guardo solo el id del carrito en localStorage.
-   Los productos y cantidades se persisten en MongoDB.
+   Carrito - Lógica del lado del cliente (FIX DEFINITIVO)
    =========================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOMContentLoaded – cart.js cargado');
 
   const buttons = document.querySelectorAll('.add-to-cart');
-  console.log('Botones add-to-cart encontrados:', buttons.length);
+  const btnVerCarrito = document.getElementById('ver-carrito');
+
+  // ===========================================================
+  // SINCRONIZACIÓN DE CART ID (REGLA DE ORO)
+  // ===========================================================
+
+  const cartIdFromView = document.getElementById('cart-id')?.textContent;
+  let cartId = localStorage.getItem('cartId');
+
+  // 👉 Si la vista trae cartId, ESE ES EL VERDADERO
+  if (cartIdFromView) {
+    cartId = cartIdFromView.trim();
+    localStorage.setItem('cartId', cartId);
+  }
 
   // ===========================================================
   // Obtención / creación del carrito
   // ===========================================================
 
-  let cartId = localStorage.getItem('cartId');
-  console.log('cartId inicial desde localStorage:', cartId);
-
   const getOrCreateCart = async () => {
-    console.log('getOrCreateCart() llamado');
-
-    if (cartId) {
-      console.log('Usando cartId existente:', cartId);
-      return cartId;
-    }
-
-    console.log('No hay cartId, creando carrito en backend...');
+    if (cartId) return cartId;
 
     try {
       const response = await fetch('/api/carts', { method: 'POST' });
-      console.log('Response status POST /api/carts:', response.status);
-
       const cart = await response.json();
-      console.log('Respuesta JSON del backend:', cart);
 
       cartId = cart?._id;
-      console.log('cartId recibido:', cartId);
-
-      if (!cartId) {
-        console.error('ERROR: el backend NO devolvió _id');
-        return null;
-      }
+      if (!cartId) return null;
 
       localStorage.setItem('cartId', cartId);
-      console.log('cartId guardado en localStorage');
-
       return cartId;
 
     } catch (error) {
-      console.error('Error en getOrCreateCart:', error);
+      console.error('Error creando carrito:', error);
       return null;
     }
   };
@@ -62,37 +50,42 @@ document.addEventListener('DOMContentLoaded', () => {
   buttons.forEach(btn => {
     btn.addEventListener('click', async () => {
       const productId = btn.dataset.id;
-      console.log('Click en producto:', productId);
-
       const cid = await getOrCreateCart();
-      console.log('cartId al hacer click:', cid);
 
-      if (!cid) {
-        console.error('No hay cartId, abortando POST');
-        return;
-      }
-
-      const url = `/api/carts/${cid}/product/${productId}`;
-      console.log('URL final del POST:', url);
+      if (!cid) return;
 
       try {
-        const res = await fetch(url, { method: 'POST' });
-        console.log('Response status agregar producto:', res.status);
+        const res = await fetch(`/api/carts/${cid}/product/${productId}`, {
+          method: 'POST'
+        });
 
-        if (!res.ok) {
-          throw new Error('Error al agregar producto');
-        }
+        if (!res.ok) throw new Error();
 
-        const data = await res.json();
-        console.log('Producto agregado, backend respondió:', data);
-
-        // ✅ Mensaje de éxito
         alert('Producto agregado al carrito');
 
-      } catch (error) {
-        console.error('Error al agregar producto:', error);
+      } catch {
         alert('No se pudo agregar el producto');
       }
     });
   });
+
+  // ===========================================================
+  // IR AL CARRITO (DESDE HEADER)
+  // ===========================================================
+
+  if (btnVerCarrito) {
+    btnVerCarrito.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const cid = localStorage.getItem('cartId');
+
+      if (!cid) {
+        alert('No hay carrito activo');
+        return;
+      }
+
+      window.location.href = `/cart/${cid}`;
+    });
+  }
+
 });

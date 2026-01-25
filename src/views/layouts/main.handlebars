@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -7,37 +8,16 @@
 
     <title>Mi E-commerce</title>
 
-    <style>
-        body {
-            font-family: sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: black;
-            color: antiquewhite;
-            padding: 10px;
-        }
-
-        main {
-            padding: 20px;
-        }
-
-        footer {
-            margin-top: 20px;
-            border-top: 1px solid #ccc;
-            padding: 10px;
-        }
-    </style>
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="/css/styles.css">
 </head>
+
 <body>
 
     {{> header}}
 
     <!-- 
-    En este bloque hago que se renderice el contenido específico de cada vista
+    En este bloque se renderiza el contenido específico de cada vista
     -->
     <main>
         {{{body}}}
@@ -47,13 +27,7 @@
         <p>Clase backend 2025</p>
     </footer>
 
-    <!-- =============================== -->
-    <!-- JS para manejar el carrito -->
-    <!-- =============================== -->
-    <script>
-        // Hago que el cartId de app.js sea accesible en el navegador
-        window.cartId = '{{cartId}}';
-    </script>
+    <!-- JS del carrito -->
     <script src="/js/cart.js"></script>
 
 </body>

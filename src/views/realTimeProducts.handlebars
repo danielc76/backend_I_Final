@@ -11,44 +11,47 @@ Las actualizaciones se reflejan automáticamente en pantalla
 sin necesidad de recargar la página.
 -->
 
-<h2>Productos en tiempo real</h2>
+<section class="admin-container">
 
-<!-- ========================================================= -->
-<!-- Formulario de creación de productos -->
-<!-- ========================================================= -->
-<!--
-Este formulario permite crear un producto nuevo.
-NO envía datos por HTTP.
-Los datos se capturan desde JavaScript y se envían
-al servidor mediante WebSockets (socket.emit).
--->
-<form id="formProducto">
-    <input type="text" id="title" name="title" placeholder="Título" required>
-    <input type="text" id="description" name="description" placeholder="Descripción" required>
-    <input type="number" id="price" name="price" placeholder="Precio" required>
-    <input type="number" id="stock" name="stock" placeholder="Stock" required>
-    <input type="text" id="category" name="category" placeholder="Categoría" required>
+    <h2 class="admin-title">Productos en tiempo real</h2>
 
+    <!-- ========================================================= -->
+    <!-- Formulario de creación de productos -->
+    <!-- ========================================================= -->
+    <!--
+    Este formulario permite crear un producto nuevo.
+    NO envía datos por HTTP.
+    Los datos se capturan desde JavaScript y se envían
+    al servidor mediante WebSockets (socket.emit).
+    -->
+    <form id="formProducto" class="admin-form">
+        <input type="text" id="title" name="title" placeholder="Título" required>
+        <input type="text" id="description" name="description" placeholder="Descripción" required>
+        <input type="number" id="price" name="price" placeholder="Precio" required>
+        <input type="number" id="stock" name="stock" placeholder="Stock" required>
+        <input type="text" id="category" name="category" placeholder="Categoría" required>
 
-    <button type="submit">Agregar producto</button>
-</form>
+        <button type="submit">Agregar producto</button>
+    </form>
 
-<hr>
+    <hr class="admin-separator">
 
-<!-- ========================================================= -->
-<!-- Listado de productos -->
-<!-- ========================================================= -->
-<!--
-Este contenedor se utiliza para mostrar el listado de productos.
-Comienza vacío y se completa dinámicamente desde JavaScript
-cuando el servidor envía los productos por WebSockets.
+    <!-- ========================================================= -->
+    <!-- Listado de productos -->
+    <!-- ========================================================= -->
+    <!--
+    Este contenedor se utiliza para mostrar el listado de productos.
+    Comienza vacío y se completa dinámicamente desde JavaScript
+    cuando el servidor envía los productos por WebSockets.
 
-IMPORTANTE:
-En esta vista NO se usa Handlebars para renderizar productos,
-ya que toda la lógica de renderizado se maneja en tiempo real
-desde el cliente.
--->
-<ul id="listaProductos"></ul>
+    IMPORTANTE:
+    En esta vista NO se usa Handlebars para renderizar productos,
+    ya que toda la lógica de renderizado se maneja en tiempo real
+    desde el cliente.
+    -->
+    <ul id="listaProductos" class="admin-list"></ul>
+
+</section>
 
 <!-- ========================================================= -->
 <!-- Scripts -->

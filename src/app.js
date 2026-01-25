@@ -1,3 +1,5 @@
+/// TP LISTO PARA CORREGIR
+
 /* ===========================================================
    ESTRUCTURA GENERAL DEL PROYECTO
    ===========================================================
@@ -114,7 +116,7 @@ import productsRouter from './routes/products.router.js';
 import cartsRouter from './routes/carts.router.js';
 
 // Managers
-import CartManagerMongo from './managers/CartManagerMongo.js';
+//import CartManagerMongo from './managers/CartManagerMongo.js';
 import ProductManagerMongo from './managers/ProductManagerMongo.js';
 
 // ===========================================================
@@ -166,44 +168,6 @@ try {
   console.error('Error al conectar MongoDB:', err);
   process.exit(1);
 }
-
-// ===========================================================
-// Carrito por defecto (fallback)
-// Sirve como respaldo si el frontend todavía no tiene cartId
-// ===========================================================
-const cartManager = new CartManagerMongo();
-let DEFAULT_CART_ID = null;
-
-const initCart = async () => {
-  try {
-    const carts = await cartManager.getCarts();
-
-    if (!carts || carts.length === 0) {
-      // Si no hay carritos en la DB, creo uno nuevo
-      const newCart = await cartManager.createCart();
-      DEFAULT_CART_ID = newCart._id.toString();
-      console.log('Carrito inicial creado:', DEFAULT_CART_ID);
-    } else {
-      // Si ya hay carritos, uso el primero
-      DEFAULT_CART_ID = carts[0]._id.toString();
-      console.log('Carrito existente encontrado:', DEFAULT_CART_ID);
-    }
-  } catch (error) {
-    console.error('Error al inicializar carrito:', error.message);
-    process.exit(1);
-  }
-};
-
-await initCart();
-
-// Dejo disponible el cartId en todas las vistas
-app.use((req, res, next) => {
-  res.locals.cartId = DEFAULT_CART_ID;
-  next();
-});
-
-// Log para confirmar que el carrito quedó inicializado
-console.log('DEFAULT_CART_ID final:', DEFAULT_CART_ID);
 
 // ===========================================================
 // Rutas

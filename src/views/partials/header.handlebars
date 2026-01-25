@@ -2,24 +2,20 @@
 Este archivo define el partial "header".
 Los partials son fragmentos de HTML reutilizables que se pueden incluir
 en distintas vistas o layouts sin repetir código. 
-Me sirve para tener un header único, no repetís HTML en cada vista y
-Cualquier cambio se hace en un solo archivo
 -->
 
 <header>
-    <h1>Emprenred - Mi tienda favorita</h1>
+  <h1>Emprenred - Mi tienda favorita</h1>
 
-    <!-- 
-    Barra de navegación.
-    Cada enlace apunta a una ruta que las maneja el router de vistas.
+  <nav>
+    <a href="/productos">Productos</a>
+
+    <!--
+    El carrito ya NO se resuelve con Handlebars.
+    El cartId vive en localStorage y se maneja 100% desde JS.
     -->
-    <nav>
-        <a href="/productos">Productos</a>
-        <!-- 
-        Uso cartId dinámico pasado desde app.js a res.locals
-        para que siempre abra el carrito correcto
-        -->
-        <a href="/cart/{{cartId}}">🛒 Ver carrito</a>
-        <a href="/realtimeproducts">Admin </a>        
-    </nav>
+    <a href="#" id="ver-carrito">🛒 Ver carrito</a>
+
+    <a href="/realtimeproducts">Admin</a>
+  </nav>
 </header>

@@ -1,17 +1,5 @@
 /* ===========================================================
    Router de vistas
-   ===========================================================
-
-   En este archivo defino todas las rutas que renderizan vistas
-   Handlebars. No expone endpoints de API.
-
-   Acá:
-   - Renderizo el HOME con productos paginados y filtros.
-   - Renderizo la vista del carrito leyendo los datos reales
-     desde MongoDB.
-   - Renderizo la vista de administración en tiempo real.
-
-   Toda la lógica de acceso a datos se delega a los Managers.
    =========================================================== */
 
 import { Router } from 'express';
@@ -24,7 +12,7 @@ const productManager = new ProductManagerMongo();
 const cartManager = new CartManagerMongo();
 
 /* ===========================================================
-   Ruta HOME
+   HOME
    =========================================================== */
 
 router.get('/', async (req, res) => {
@@ -52,8 +40,7 @@ router.get('/', async (req, res) => {
       prevPage: result.prevPage,
       nextPage: result.nextPage,
       query,
-      sort,
-      cartId: res.locals.cartId || ''
+      sort
     });
   } catch (error) {
     res.render('home', {
@@ -68,8 +55,7 @@ router.get('/', async (req, res) => {
       prevPage: 1,
       nextPage: 1,
       query: '',
-      sort: '',
-      cartId: res.locals.cartId || ''
+      sort: ''
     });
   }
 });
@@ -83,17 +69,7 @@ router.get('/productos', (req, res) => {
 });
 
 /* ===========================================================
-   Ruta CART (sin ID) - redirige al carrito por defecto
-   =========================================================== */
-
-router.get('/cart', (req, res) => {
-  // Redirige automáticamente al carrito que inicializamos en app.js
-  const cid = res.locals.cartId; 
-  res.redirect(`/cart/${cid}`);
-});
-
-/* ===========================================================
-   Vista del CARRITO
+   VISTA DEL CARRITO (ÚNICA FORMA CORRECTA)
    =========================================================== */
 
 router.get('/cart/:cid', async (req, res) => {
@@ -138,7 +114,7 @@ router.get('/cart/:cid', async (req, res) => {
       hayProductos: false,
       productos: [],
       total: 0,
-      cartId: res.locals.cartId || ''
+      cartId: ''
     });
   }
 });
@@ -154,15 +130,13 @@ router.get('/realtimeproducts', async (req, res) => {
     res.render('realTimeProducts', {
       titulo: 'Productos en tiempo real (admin)',
       productos,
-      hayProductos: productos.length > 0,
-      cartId: res.locals.cartId || ''
+      hayProductos: productos.length > 0
     });
   } catch (error) {
     res.render('realTimeProducts', {
       titulo: 'Productos en tiempo real (admin)',
       productos: [],
-      hayProductos: false,
-      cartId: res.locals.cartId || ''
+      hayProductos: false
     });
   }
 });

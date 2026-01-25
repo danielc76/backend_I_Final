@@ -1,7 +1,7 @@
 {{!-- ===========================================================
      Vista del carrito
      - Acá muestro el carrito activo
-     - El cartId se renderiza en HTML para que el JS lo pueda leer
+     - El cartId llega desde la ruta /cart/:cid
      - Los productos vienen desde MongoDB
      =========================================================== --}}
 
@@ -21,9 +21,6 @@
       Precio unitario: ${{this.price}}<br>
       Cantidad: {{this.quantity}}<br>
       Subtotal: ${{this.subtotal}}<br>
-      <button class="add-to-cart" data-id="{{this.id}}">
-        Agregar al carrito
-      </button>
     </li>
   {{/each}}
 </ul>
@@ -37,5 +34,3 @@
 {{/if}}
 
 <a href="/">⬅ Volver a productos</a>
-
-<script src="/js/cart.js"></script>
