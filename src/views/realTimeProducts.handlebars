@@ -1,4 +1,4 @@
-<!--
+<!-- 
 Vista para la gestión de productos en tiempo real.
 Esta vista trabaja exclusivamente con WebSockets (socket.io).
 
@@ -37,7 +37,7 @@ sin necesidad de recargar la página.
     <hr class="admin-separator">
 
     <!-- ========================================================= -->
-    <!-- Listado de productos -->
+    <!-- Listado de productos tipo tabla con encabezado -->
     <!-- ========================================================= -->
     <!--
     Este contenedor se utiliza para mostrar el listado de productos.
@@ -49,7 +49,17 @@ sin necesidad de recargar la página.
     ya que toda la lógica de renderizado se maneja en tiempo real
     desde el cliente.
     -->
-    <ul id="listaProductos" class="admin-list"></ul>
+    <ul class="admin-list" id="listaProductos">
+        <!-- Encabezado -->
+        <li class="admin-list-header">
+            <span class="col col-title">Título</span>
+            <span class="col col-price">Precio</span>
+            <span class="col col-stock">Stock</span>
+            <span class="col col-category">Categoría</span>
+            <span class="col col-actions">Acciones</span>
+        </li>
+        <!-- Las filas de productos se agregan dinámicamente desde JS como li.admin-card -->
+    </ul>
 
 </section>
 

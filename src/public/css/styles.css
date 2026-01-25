@@ -133,7 +133,6 @@ main {
 /* ===============================
    CARRITO
    =============================== */
-
 .cart-container {
   background: #fff;
   border-radius: 14px;
@@ -151,6 +150,7 @@ main {
   align-items: center;
   padding: 14px 0;
   border-bottom: 1px solid #e5e7eb;
+  gap: 20px;
 }
 
 .cart-item:last-child {
@@ -161,17 +161,10 @@ main {
   font-size: 1rem;
 }
 
-.cart-item button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.cart-item button:hover {
-  background: #1e40af;
+.cart-item .item-details {
+  display: flex;
+  gap: 16px;
+  font-size: 0.95rem;
 }
 
 .cart-total {
@@ -185,37 +178,111 @@ main {
    ADMIN
    =============================== */
 
+/* Contenedor principal */
 .admin-container {
   max-width: 1200px;
   margin: 0 auto;
+  padding: 20px;
 }
 
-.admin-products {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
+/* Título de sección */
+.admin-title {
+  margin-bottom: 20px;
+  font-size: 1.8rem;
 }
 
-.admin-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+/* Formulario de creación de productos */
+.admin-form {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin-form input {
+  flex: 1 1 150px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.admin-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin-form button:hover {
+  background: #1e40af;
+}
+
+/* Separador horizontal */
+.admin-separator {
+  margin: 20px 0;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===============================
+   ADMIN - LISTADO TIPO TABLA
+   =============================== */
+
+/* Lista completa */
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+/* Encabezado */
+.admin-list-header {
+  display: flex;
+  font-weight: 700;
+  padding: 12px 8px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.admin-list-header .col {
+  flex: 1;
+}
+
+/* Columnas específicas */
+.col-title { flex: 2; }
+.col-price { flex: 1; }
+.col-stock { flex: 1; }
+.col-category { flex: 1; }
+.col-actions { flex: 1; text-align: center; }
+
+/* Filas de productos */
+.admin-card {
+  display: flex;
+  align-items: center;
+  padding: 12px 8px;
+  border-bottom: 1px solid #e5e7eb;
   gap: 10px;
 }
 
-.admin-card strong {
-  font-size: 1.1rem;
+.admin-card .col {
+  flex: 1;
 }
 
+.admin-card .col-title { flex: 2; }
+.admin-card .col-price { flex: 1; }
+.admin-card .col-stock { flex: 1; }
+.admin-card .col-category { flex: 1; }
+.admin-card .col-actions { flex: 1; text-align: center; }
+
+/* Botones de acción */
 .admin-card button {
-  margin-top: auto;
   background: #dc2626;
   color: white;
   border: none;
-  padding: 8px;
+  padding: 6px 12px;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -223,6 +290,21 @@ main {
 .admin-card button:hover {
   background: #b91c1c;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-list-header,
+  .admin-card {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .col-actions {
+    text-align: left;
+    margin-top: 6px;
+  }
+}
+
 
 /* ===============================
    FOOTER

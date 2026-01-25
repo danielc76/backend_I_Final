@@ -2,7 +2,20 @@
 // realtime.js – Cliente para gestión de productos con Socket.io
 // =====================================================
 
+// =====================================================
+// Inicialización y logs
+// =====================================================
+console.log('Cliente admin: script realtime.js cargado');
+
 const socket = io();
+
+socket.on('connect', () => {
+    console.log('Conectado a Socket.io, ID:', socket.id);
+});
+
+socket.on('disconnect', () => {
+    console.log('Desconectado de Socket.io');
+});
 
 // =====================================================
 // Referencias al DOM
@@ -20,14 +33,23 @@ const inputCategory = document.getElementById('category');
 // Función para renderizar productos
 // =====================================================
 function renderProductos(productos) {
-    listaProductos.innerHTML = '';
+    console.log('Cliente: renderProductos llamado', productos);
+
+    // Limpio la lista excepto encabezado
+    listaProductos.querySelectorAll('.admin-card')?.forEach(n => n.remove());
 
     productos.forEach(prod => {
         const li = document.createElement('li');
+        li.className = 'admin-card';
         li.innerHTML = `
-            <strong>${prod.title}</strong> - $${prod.price} - Stock: ${prod.stock} - ${prod.category}
-            <button class="btn-eliminar" data-id="${prod._id}">Eliminar</button>
-            <button class="btn-actualizar" data-id="${prod._id}">Actualizar</button>
+            <span class="col col-title">${prod.title}</span>
+            <span class="col col-price">$${prod.price}</span>
+            <span class="col col-stock">${prod.stock}</span>
+            <span class="col col-category">${prod.category}</span>
+            <span class="col col-actions">
+                <button class="btn-eliminar" data-id="${prod._id}">Eliminar</button>
+                <button class="btn-actualizar" data-id="${prod._id}">Actualizar</button>
+            </span>
         `;
         listaProductos.appendChild(li);
     });
@@ -39,7 +61,8 @@ function renderProductos(productos) {
         btn.addEventListener('click', () => {
             const id = btn.getAttribute('data-id');
             if (confirm('¿Seguro que querés eliminar este producto?')) {
-                socket.emit('delete-product', id);
+                console.log('Cliente: emit eliminarProducto', id);
+                socket.emit('eliminarProducto', id);
             }
         });
     });
@@ -58,7 +81,8 @@ function renderProductos(productos) {
             const nuevaCategoria = prompt('Nueva categoría:', '')?.trim();
 
             if (nuevoTitulo && nuevaDescripcion && !isNaN(nuevoPrecio) && !isNaN(nuevoStock) && nuevaCategoria) {
-                socket.emit('update-product', {
+                console.log('Cliente: emit actualizarProducto', {id, nuevoTitulo, nuevoPrecio, nuevoStock});
+                socket.emit('actualizarProducto', {
                     id,
                     title: nuevoTitulo,
                     description: nuevaDescripcion,
@@ -76,12 +100,16 @@ function renderProductos(productos) {
 // =====================================================
 // Escucha del servidor: lista de productos
 // =====================================================
-socket.on('productos', renderProductos);
+socket.on('productos', (productos) => {
+    console.log('Cliente: productos recibidos', productos);
+    renderProductos(productos);
+});
 
 // =====================================================
 // Escucha de errores
 // =====================================================
 socket.on('errorProducto', (msg) => {
+    console.error('Cliente: errorProducto', msg);
     alert(msg.mensaje || 'Ocurrió un error al procesar la acción');
 });
 
@@ -104,7 +132,8 @@ form.addEventListener('submit', (e) => {
         return;
     }
 
-    socket.emit('new-product', data);
+    console.log('Cliente: emit nuevoProducto', data);
+    socket.emit('nuevoProducto', data);
     form.reset();
     inputTitle.focus();
 });
@@ -113,3 +142,4 @@ form.addEventListener('submit', (e) => {
 // Pedir productos al conectarse
 // =====================================================
 socket.emit('get-products');
+console.log('Cliente: emit get-products');

@@ -1,36 +1,46 @@
-{{!-- ===========================================================
+{{!-- =========================================================== 
      Vista del carrito
      - Acá muestro el carrito activo
      - El cartId llega desde la ruta /cart/:cid
      - Los productos vienen desde MongoDB
      =========================================================== --}}
 
-<h2>{{titulo}}</h2>
+<div class="cart-container">
 
-<p>
-  <strong>Carrito activo:</strong>
-  <span id="cart-id">{{cartId}}</span>
-</p>
+  <h2>{{titulo}}</h2>
 
-{{#if hayProductos}}
+  <p>
+    <strong>Carrito activo:</strong>
+    <span id="cart-id">{{cartId}}</span>
+  </p>
 
-<ul>
-  {{#each productos}}
-    <li>
-      <strong>{{this.title}}</strong><br>
-      Precio unitario: ${{this.price}}<br>
-      Cantidad: {{this.quantity}}<br>
-      Subtotal: ${{this.subtotal}}<br>
-    </li>
-  {{/each}}
-</ul>
+  {{#if hayProductos}}
 
-<p><strong>Total carrito: ${{total}}</strong></p>
+  <ul>
+    {{#each productos}}
+      <li class="cart-item">
+        <div>
+          <strong>{{this.title}}</strong>
+        </div>
+        <div class="item-details">
+          <span>Precio: ${{this.price}}</span>
+          <span>Cantidad: {{this.quantity}}</span>
+          <span>Subtotal: ${{this.subtotal}}</span>
+        </div>
+        <!-- Si quisieras agregar un botón para eliminar, el CSS ya lo tiene preparado -->
+        <!-- <button>Eliminar</button> -->
+      </li>
+    {{/each}}
+  </ul>
 
-{{else}}
+  <p class="cart-total"><strong>Total carrito: ${{total}}</strong></p>
 
-<p>El carrito está vacío</p>
+  {{else}}
 
-{{/if}}
+  <p>El carrito está vacío</p>
 
-<a href="/">⬅ Volver a productos</a>
+  {{/if}}
+
+  <a href="/">⬅ Volver a productos</a>
+
+</div>
